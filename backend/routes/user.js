@@ -1,15 +1,13 @@
 import express from "express";
+import { loginUser, registerUser } from "../controllers/user.controller.js";
+import { authMiddleware } from "../middlewares/auth.middleware.js";
 const router = express.Router()
 
-router.post("/register",(req,res)=>{
-    res.send("This is signup route")
-})
+router.post("/register",registerUser)
 
-router.post("/login",(req,res)=>{
-    res.send("This is signup route")
-})
+router.post("/login",loginUser)
 
-router.get("/profile",(req,res)=>{
+router.get("/profile",authMiddleware,(req,res)=>{
     res.send("This is profile route")
 })
 

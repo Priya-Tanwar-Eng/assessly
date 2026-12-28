@@ -1,25 +1,16 @@
 import express from "express";
 import { authMiddleware } from "../middlewares/auth.middleware.js";
 import { protect } from "../middlewares/protect.middleware.js";
+import {createQuestion, deleteQuestion, getQuestionsByAssessmentId, updateQuestion } from "../controllers/question.controller.js";
 
 let router = express.Router();
 
-// Question routes
+router.post("/createQuestion/:assessmentId", authMiddleware, protect("teacher"), createQuestion);
 
-router.post("/create", authMiddleware, protect("teacher"), (req, res) => {
-    res.send("This is create question route");
-});
+router.get("/getQuestions/:assessmentId", authMiddleware, protect("teacher", "student"), getQuestionsByAssessmentId);
 
-router.get("/getByAssessmentId/:assessmentId", authMiddleware, protect("teacher","student"), (req, res) => {
-    res.send("This is get questions by assessment id route");
-});
+router.put("/updateQuestion/:assessmentId/:questionId", authMiddleware, protect("teacher"), updateQuestion);
 
-router.put("/updateById/:id", authMiddleware, protect("teacher"), (req, res) => {
-    res.send("This is update question route");
-});
-
-router.delete("/deleteById/:id", authMiddleware, protect("teacher"), (req, res) => {
-    res.send("This is delete question route");
-});
+router.delete("/deleteQuestion/:assessmentId/:questionId", authMiddleware, protect("teacher"), deleteQuestion);
 
 export default router;
